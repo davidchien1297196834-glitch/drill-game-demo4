@@ -1,0 +1,565 @@
+/* ===== 钻地大冒险 - 2D 酷炫风格 ===== */
+:root {
+  --bg-dark: #0a0e17;
+  --panel-bg: linear-gradient(160deg, #121a2d 0%, #0d1320 100%);
+  --accent: #00f5d4;
+  --accent-dim: #00c4a7;
+  --danger: #ff6b6b;
+  --warning: #ffd93d;
+  --text: #e8f4f8;
+  --text-muted: #7a9eb5;
+  --glow: 0 0 20px rgba(0, 245, 212, 0.3);
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-dark);
+  color: var(--text);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* ===== 左侧面板 ===== */
+.panel {
+  width: 280px;
+  min-width: 280px;
+  background: var(--panel-bg);
+  border-right: 2px solid rgba(0, 245, 212, 0.2);
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  box-shadow: var(--glow);
+  overflow-y: auto;
+}
+
+.panel-header {
+  margin-bottom: 1rem;
+}
+
+.panel-header h1 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.level-badge {
+  display: inline-block;
+  background: rgba(0, 245, 212, 0.15);
+  color: var(--accent);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* ===== HP & 耐久度条 ===== */
+.status-bars {
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(0, 245, 212, 0.1);
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.bar-row:last-child {
+  margin-bottom: 0;
+}
+
+.bar-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  min-width: 55px;
+  font-weight: 600;
+}
+
+.bar-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  width: 100%;
+}
+
+.hp-fill {
+  background: linear-gradient(90deg, #ff4444, #4ade80);
+  box-shadow: 0 0 6px rgba(74, 222, 128, 0.4);
+}
+
+.dura-fill {
+  background: linear-gradient(90deg, #ffd700, #00bfff);
+  box-shadow: 0 0 6px rgba(0, 191, 255, 0.4);
+}
+
+.bar-value {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 28px;
+  text-align: right;
+}
+
+/* ===== 统计 ===== */
+.stats {
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(0, 245, 212, 0.1);
+}
+
+.stat-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.35rem 0;
+  font-size: 1rem;
+}
+
+.stat-row.highlight .stat-value {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.stat-label {
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-weight: 600;
+}
+
+.stat-unit {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.materials-section,
+.goals-section,
+.buffs-section {
+  margin-bottom: 0.75rem;
+}
+
+.materials-section h2,
+.goals-section h2,
+.buffs-section h2,
+.controls-hint h3 {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.4rem;
+}
+
+.material-counts,
+.goal-counts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.material-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+  border-left: 3px solid var(--mat-color, #666);
+  font-size: 0.9rem;
+}
+
+.material-row .name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.material-row .count {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.material-row.goal-met .count {
+  color: #4ade80;
+}
+
+.material-row .goal {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ===== 活跃效果列表 ===== */
+.buff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.buff-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  border-left: 3px solid var(--buff-color, #666);
+}
+
+.buff-icon {
+  font-size: 0.9rem;
+}
+
+.buff-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.buff-timer {
+  color: var(--warning);
+  font-weight: 700;
+}
+
+/* ===== 操作提示 ===== */
+.controls-hint {
+  margin-top: auto;
+  padding: 0.6rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.controls-hint p {
+  margin-top: 0.2rem;
+}
+
+.panel-footer {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%);
+  color: var(--bg-dark);
+  box-shadow: 0 4px 15px rgba(0, 245, 212, 0.4);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(0, 245, 212, 0.5);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ===== 右侧游戏视窗 ===== */
+.game-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #0f1629 0%, #060a12 100%);
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  border-radius: 8px;
+  box-shadow: 0 0 60px rgba(0, 245, 212, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: none;
+}
+
+/* ===== 覆盖层 ===== */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 10, 18, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-content {
+  text-align: center;
+  padding: 2.5rem;
+  background: rgba(13, 19, 32, 0.85);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 0 40px rgba(0, 245, 212, 0.2);
+}
+
+.overlay-content h2 {
+  font-family: var(--font-display);
+  color: var(--accent);
+  font-size: 1.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.overlay-content.win h2 {
+  color: #4ade80;
+}
+
+.overlay-content p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.overlay-content .btn {
+  margin-top: 0.5rem;
+}
+
+/* ===== Game HUD (in-game top bar) ===== */
+.game-hud {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.35rem 1rem;
+  background: rgba(6, 10, 18, 0.75);
+  border-bottom: 1px solid rgba(0, 245, 212, 0.25);
+  border-radius: 0 0 10px 10px;
+  backdrop-filter: blur(4px);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hud-item {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.hud-item b {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.hud-hp b {
+  color: #4ade80;
+}
+
+.hud-time b {
+  color: var(--warning);
+}
+
+.level-toast {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(13, 19, 32, 0.95);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 1.5rem 3rem;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(0, 245, 212, 0.3);
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.level-toast h2 {
+  font-family: var(--font-display);
+  color: var(--accent);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.level-toast p {
+  color: var(--warning);
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.level-toast.show-toast {
+  opacity: 1;
+}
+
+/* ===== 移动端适配 ===== */
+.mobile-only-btn {
+  display: none;
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 100;
+  width: 44px;
+  height: 44px;
+  background: var(--panel-bg);
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 245, 212, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-controls {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  pointer-events: none;
+  padding: 0 20px;
+  flex-direction: row;
+  /* 横向布局 */
+  justify-content: space-between;
+  /* 左右两端对齐 */
+  align-items: flex-end;
+}
+
+.control-group {
+  display: flex;
+  gap: 15px;
+  /* 紧凑一点 */
+}
+
+.ctrl-btn {
+  pointer-events: auto;
+  width: 75px;
+  height: 75px;
+  background: rgba(18, 26, 45, 0.6);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.ctrl-btn:active {
+  background: var(--accent);
+  color: var(--bg-dark);
+  transform: scale(0.92);
+}
+
+#ctrl-down {
+  width: 85px;
+  height: 85px;
+  background: rgba(255, 107, 107, 0.4);
+  /* 钻地键稍微显眼一点 */
+}
+
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 90;
+    transform: translateX(-101%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(10, 14, 23, 0.98);
+    backdrop-filter: blur(10px);
+    border-right: none;
+  }
+
+  .panel.active {
+    transform: translateX(0);
+  }
+
+  .mobile-only-btn {
+    display: flex;
+  }
+
+  .mobile-controls {
+    display: flex;
+  }
+
+  .game-wrap {
+    height: 100vh;
+    width: 100vw;
+  }
+
+  #game-canvas {
+    max-width: 100%;
+    max-height: 85vh;
+  }
+}

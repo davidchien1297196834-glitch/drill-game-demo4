@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>钻地大冒险 - Drill Quest</title>
+  <meta name="description" content="钻地大冒险 - 一款刺激的像素风钻地冒险游戏，收集矿石、躲避落石、使用道具强化你的钻机！">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="app">
+    <!-- 移动端控制按钮 -->
+    <button id="btn-panel-toggle" class="mobile-only-btn" title="显示/隐藏统计">📊</button>
+
+
+
+    <!-- 左侧统计面板 -->
+    <aside class="panel">
+      <header class="panel-header">
+        <h1>钻地大冒险</h1>
+        <span class="level-badge">关卡 <span id="level-num">1</span></span>
+      </header>
+
+      <!-- HP & 耐久度 -->
+      <section class="status-bars">
+        <div class="bar-row">
+          <span class="bar-label">❤ 次数</span>
+          <div class="bar-track hp-track">
+            <div class="bar-fill hp-fill" id="hp-bar-fill"></div>
+          </div>
+          <span class="bar-value" id="hp-value">2</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">🔧 耐久</span>
+          <div class="bar-track dura-track">
+            <div class="bar-fill dura-fill" id="dura-bar-fill"></div>
+          </div>
+          <span class="bar-value" id="dura-value">100</span>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stat-row highlight">
+          <span class="stat-label">当前层数</span>
+          <span class="stat-value" id="current-layer">0</span>
+          <span class="stat-unit">/ 200</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">深度</span>
+          <span class="stat-value" id="depth">0</span>
+          <span class="stat-unit">m</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">剩余时间</span>
+          <span class="stat-value" id="time-left">01:00</span>
+        </div>
+      </section>
+
+      <section class="materials-section">
+        <h2>材质收集</h2>
+        <div id="material-counts" class="material-counts"></div>
+      </section>
+
+      <section class="goals-section">
+        <h2>通关目标</h2>
+        <div id="goal-counts" class="goal-counts"></div>
+      </section>
+
+      <!-- 活跃效果 -->
+      <section class="buffs-section" id="buffs-section">
+        <h2>活跃效果</h2>
+        <div id="buff-list" class="buff-list"></div>
+      </section>
+
+      <section class="controls-hint">
+        <h3>操作</h3>
+        <p>← → 左右移动 / ↓ 或 S 钻地</p>
+        <p>触碰道具自动拾取</p>
+      </section>
+
+      <footer class="panel-footer">
+        <button id="btn-restart" class="btn btn-secondary">重新开始</button>
+        <button id="btn-next-level" class="btn btn-primary" style="display:none">下一关</button>
+      </footer>
+    </aside>
+
+    <!-- 右侧游戏视窗 -->
+    <main class="game-wrap">
+      <canvas id="game-canvas"></canvas>
+      <div id="overlay-start" class="overlay">
+        <div class="overlay-content">
+          <h2>准备钻地</h2>
+          <p>按任意键或点击开始</p>
+        </div>
+      </div>
+      <div id="overlay-win" class="overlay hidden">
+        <div class="overlay-content win">
+          <h2>关卡通过！</h2>
+          <p id="win-message">已达成目标</p>
+          <button id="btn-continue" class="btn btn-primary">继续</button>
+        </div>
+      </div>
+      <div id="level-toast" class="level-toast hidden"></div>
+
+    </main>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/materials.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/props.js"></script>
+  <script src="js/game.js"></script>
+</body>
+
+</html>
